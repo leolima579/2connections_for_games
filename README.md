@@ -4,7 +4,13 @@
 
 Unstable Wi-Fi ruins online games: lag spikes, disconnects, getting kicked mid-fight. 2Connections For Games lets you plug your phone into the PC over USB and send **only the games you choose** through the phone's connection. Downloads, browser, Discord and everything else keep using Wi-Fi.
 
-It is a single small Windows app with a dark interface, available in **English, Español, Português and Polski**.
+It is a single small Windows app with a dark interface, available in **English, Español, Português and Polski**. Free and open source (MIT).
+
+## Download
+
+**[⬇ Download the latest version](https://github.com/leolima579/2connections_for_games/releases/latest)**: get `2Connections For Games.exe` from the *Assets* list. There's nothing to install; just run it.
+
+> Windows may show a blue *"Windows protected your PC"* (SmartScreen) screen, because the program is new and not code-signed. Click **More info › Run anyway**. You can also [build it yourself](#building-from-source) from this source code.
 
 ---
 
@@ -83,6 +89,14 @@ This produces `2Connections For Games.exe` in the project folder.
 
 The code is kept compatible with C# 5 so it builds with the built-in .NET Framework compiler (`csc.exe`).
 
+## Contributing
+
+Issues and pull requests are welcome: bug reports, new translations, more suggested games, ideas.
+
+## License
+
+[MIT](LICENSE): free to use, modify and share, including commercially, as long as the copyright notice is kept.
+
 ---
 
 ### Português (resumo)
@@ -93,3 +107,5 @@ Jogue pela internet do celular (ancoragem USB) enquanto o resto do PC continua n
 - **Modo Paraquedas:** o celular fica de reserva e só entra se a internet do Wi-Fi cair.
 
 Também mostra o consumo de dados por cliente e funciona em inglês, espanhol, português e polonês.
+
+**[Baixe o .exe aqui](https://github.com/leolima579/2connections_for_games/releases/latest)**: não precisa instalar nem compilar. Se o Windows mostrar a tela azul do SmartScreen, clique em *Mais informações › Executar assim mesmo*. Código aberto, licença MIT.
