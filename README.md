@@ -12,6 +12,8 @@ It is a single small Windows app with a dark interface, available in **English, 
 
 > Windows may show a blue *"Windows protected your PC"* (SmartScreen) screen, because the program is new and not code-signed. Click **More info › Run anyway**. You can also [build it yourself](#building-from-source) from this source code.
 
+> 🛡️ **Scan it first.** Before running this, or *any* file you download from the internet, upload it to **[VirusTotal](https://www.virustotal.com)**. It checks the file with dozens of antivirus engines for free. Make it a habit for every download, not just this one.
+
 ---
 
 ## Features
@@ -109,3 +111,5 @@ Jogue pela internet do celular (ancoragem USB) enquanto o resto do PC continua n
 Também mostra o consumo de dados por cliente e funciona em inglês, espanhol, português e polonês.
 
 **[Baixe o .exe aqui](https://github.com/leolima579/2connections_for_games/releases/latest)**: não precisa instalar nem compilar. Se o Windows mostrar a tela azul do SmartScreen, clique em *Mais informações › Executar assim mesmo*. Código aberto, licença MIT.
+
+> 🛡️ **Verifique antes de abrir.** Antes de executar este, ou *qualquer* arquivo baixado da internet, envie-o ao **[VirusTotal](https://www.virustotal.com)**. Ele analisa o arquivo com dezenas de antivírus, de graça. Faça disso um hábito em todo download, não só neste.
