@@ -6,6 +6,8 @@ Unstable Wi-Fi ruins online games: lag spikes, disconnects, getting kicked mid-f
 
 It is a single small Windows app with a dark interface, available in **English, Español, Português and Polski**. Free and open source (MIT).
 
+![2Connections For Games: Programs tab, with Medivia checked to use the phone connection](docs/screenshot.png)
+
 ## Download
 
 **[⬇ Download the latest version](https://github.com/leolima579/2connections_for_games/releases/latest)**: get `2ConnectionsForGames.exe` from the *Assets* list. There's nothing to install; just run it.

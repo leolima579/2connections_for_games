@@ -726,10 +726,52 @@ namespace TwoConnectionsForGames
                     SetWindowTheme(lv.Handle, "DarkMode_Explorer", null);
                     IntPtr hdr = SendMessage(lv.Handle, 0x101F /*LVM_GETHEADER*/, IntPtr.Zero, IntPtr.Zero);
                     if (hdr != IntPtr.Zero) SetWindowTheme(hdr, "DarkMode_ItemsView", null);
+                    new HeaderTextPainter(lv);
                 }
                 catch { }
             };
             if (lv.IsHandleCreated) apply(lv, EventArgs.Empty); else lv.HandleCreated += apply;
+        }
+
+        [DllImport("gdi32.dll")] static extern int SetTextColor(IntPtr hdc, int color);
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct NMHDR { public IntPtr hwndFrom; public IntPtr idFrom; public int code; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct NMCUSTOMDRAW { public NMHDR hdr; public int dwDrawStage; public IntPtr hdc; }
+
+        /// Paints the column header captions (Program / Window / Status) in light text:
+        /// the dark header theme otherwise draws them almost black on dark gray.
+        sealed class HeaderTextPainter : NativeWindow
+        {
+            readonly IntPtr header;
+            readonly int color;
+            public HeaderTextPainter(ListView lv)
+            {
+                header = SendMessage(lv.Handle, 0x101F /*LVM_GETHEADER*/, IntPtr.Zero, IntPtr.Zero);
+                color = ColorTranslator.ToWin32(Theme.Text);
+                AssignHandle(lv.Handle);
+                lv.HandleDestroyed += delegate { ReleaseHandle(); };
+            }
+            protected override void WndProc(ref Message m)
+            {
+                if (m.Msg == 0x004E /*WM_NOTIFY*/)
+                {
+                    var nm = (NMCUSTOMDRAW)Marshal.PtrToStructure(m.LParam, typeof(NMCUSTOMDRAW));
+                    if (nm.hdr.hwndFrom == header && nm.hdr.code == -12 /*NM_CUSTOMDRAW*/)
+                    {
+                        if (nm.dwDrawStage == 0x1 /*CDDS_PREPAINT*/) { m.Result = (IntPtr)0x20; /*CDRF_NOTIFYITEMDRAW*/ return; }
+                        if (nm.dwDrawStage == 0x10001 /*CDDS_ITEMPREPAINT*/)
+                        {
+                            SetTextColor(nm.hdc, color);
+                            m.Result = IntPtr.Zero; /*CDRF_DODEFAULT*/
+                            return;
+                        }
+                    }
+                }
+                base.WndProc(ref m);
+            }
         }
 
         static int Clamp(int v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
