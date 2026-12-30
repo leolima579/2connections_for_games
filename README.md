@@ -8,7 +8,7 @@ It is a single small Windows app with a dark interface, available in **English, 
 
 ## Download
 
-**[⬇ Download the latest version](https://github.com/leolima579/2connections_for_games/releases/latest)**: get `2Connections For Games.exe` from the *Assets* list. There's nothing to install; just run it.
+**[⬇ Download the latest version](https://github.com/leolima579/2connections_for_games/releases/latest)**: get `2ConnectionsForGames.exe` from the *Assets* list. There's nothing to install; just run it.
 
 > Windows may show a blue *"Windows protected your PC"* (SmartScreen) screen, because the program is new and not code-signed. Click **More info › Run anyway**. You can also [build it yourself](#building-from-source) from this source code.
 
